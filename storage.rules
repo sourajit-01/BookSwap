@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Paste this into Firebase Console > Storage > Rules, then Publish.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Book photos live at book_images/<userId>/<file>
+    match /book_images/{userId}/{fileName} {
+      allow read: if request.auth != null;
+
+      // Only the owner can upload; images only; max 5 MB.
+      allow create, update: if request.auth != null
+                            && request.auth.uid == userId
+                            && request.resource.size < 5 * 1024 * 1024
+                            && request.resource.contentType.matches('image/.*');
+
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

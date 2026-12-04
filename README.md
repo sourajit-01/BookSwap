@@ -1,133 +1,136 @@
-# 📚 BookSwap
+# BookSwap 📚
 
-### 📱 A Smart & Simple Book Exchange App
+A student marketplace to **buy, sell and exchange used academic books**.
+Flutter + Dart · Firebase Auth · Cloud Firestore · Firebase Storage · Material 3.
 
-BookSwap is a modern **book marketplace application built with Flutter and Firebase**.
-It helps students discover, buy, sell, and exchange pre-owned academic books within their community.
+## Folder structure
 
-By connecting readers with book owners, BookSwap makes it easier to find affordable study materials and give unused books a new purpose.
+```
+bookswap/
+├── pubspec.yaml
+├── firestore.rules            # Firestore security rules (paste into console)
+├── storage.rules              # Storage security rules (paste into console)
+├── assets/
+│   └── images/
+│       └── logo.png           # App logo, shown on the splash screen
+└── lib/
+    ├── main.dart              # Firebase init + MaterialApp
+    ├── firebase_options.dart  # placeholder, overwritten by `flutterfire configure`
+    ├── core/
+    │   ├── app_theme.dart         # Material 3 light/dark themes (one seed colour)
+    │   ├── constants.dart         # categories, conditions, collection names
+    │   ├── validators.dart        # form validators
+    │   ├── formatters.dart        # date / price formatting
+    │   └── app_exception.dart     # friendly error messages
+    ├── models/
+    │   ├── app_user.dart          # users/{uid}
+    │   └── book.dart              # books/{bookId} (+ BookDraft for the form)
+    ├── services/
+    │   ├── auth_service.dart      # sign up / log in / log out
+    │   ├── user_service.dart      # users collection
+    │   ├── book_service.dart      # books collection (add/edit/delete/watch)
+    │   ├── favorite_service.dart  # favorites collection
+    │   └── storage_service.dart   # book photo upload/delete
+    ├── screens/
+    │   ├── splash_screen.dart
+    │   ├── auth_gate.dart         # logged in? -> MainScreen : LoginScreen
+    │   ├── login_screen.dart
+    │   ├── signup_screen.dart
+    │   ├── main_screen.dart       # bottom nav: Home | Sell | Saved | Profile
+    │   ├── home_screen.dart       # search + categories + recent books
+    │   ├── book_details_screen.dart
+    │   ├── add_edit_book_screen.dart   # Sell tab AND edit screen
+    │   ├── saved_screen.dart
+    │   └── profile_screen.dart    # user info, My Listings, logout
+    └── widgets/                   # reusable UI pieces
+```
 
----
-## 🚀 Why BookSwap?
+## Setup
 
-Academic books can be expensive, and many remain unused after a semester ends. BookSwap brings students together to make second-hand books easier to discover and exchange.
-
-From textbooks to reference materials, students can browse available listings and connect directly with sellers.
-
----
-
-## ✨ Key Features
-
-### 📚 Buy, Sell & Exchange Books
-Discover second-hand books or create listings for books you want to sell or exchange.
-
-### 🔍 Book Search & Filtering
-Find books by title or author and browse listings by category.
-
-### 📷 Book Listings
-Create listings with book details, condition, price, location, and optional photos from the camera or gallery.
-
-### ❤️ Saved Books
-Save interesting listings to your favorites and revisit them later.
-
-### 👤 User Authentication
-Register and sign in using email and password with Firebase Authentication.
-
-### 📧 Contact Seller
-Reach out to book owners directly through email to discuss purchases or exchanges.
-
-### 🎨 Modern UI
-Enjoy a Material 3 interface with light and dark theme support.
-
-### ⚡ Firebase Powered
-Keep book listings and saved books synchronized using Cloud Firestore, with book photos stored in Firebase Storage.
-
----
-## 🧩 Core Modules
-
-| Module | Description |
-|--------|-------------|
-| 🏠 Home | Explore recent listings, search for books, and filter by category |
-| 📖 Book Details | View book information and contact the seller |
-| ➕ Sell | Publish new listings for sale or exchange |
-| ❤️ Saved | Access your favorite book listings |
-| 👤 Profile | View account details and edit or delete your own listings |
-| 🔐 Authentication | Create an account, sign in, and sign out |
-
----
-## 🛠️ Technology Stack
-
-- **Flutter** — UI & Application Framework
-- **Dart** — Programming Language
-- **Firebase Authentication** — User Account Management
-- **Cloud Firestore** — Cloud Database
-- **Firebase Storage** — Book Image Storage
-- **Material 3** — UI Design System
-- **Android Studio** — Development Environment
-- **Git** — Version Control
-- **GitHub** — Source Code Management
-
----
-
-## 📱 Screens
-
-### Login & Sign Up
-Create an account or sign in to access the marketplace.
-
-### Home
-Browse recent book listings and discover books using search and categories.
-
-### Book Details
-View listing information, save a book, and contact its owner through email.
-
-### Sell Books
-Add a book for sale or exchange, with an optional photo and relevant details.
-
-### Saved Books
-Revisit your favorite listings from a dedicated screen.
-
-### Profile
-View account information and manage your own book listings.
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Make sure you have the following installed:
-
-- [Flutter](https://flutter.dev/)
-- [Android Studio](https://developer.android.com/studio)
-- [Firebase CLI](https://firebase.google.com/docs/cli)
-- Android Emulator or a physical Android device
-- A Firebase project
-
-### Installation
-
-Clone the repository:
+### 1. Create the Flutter project and copy the code in
 
 ```bash
-git clone https://github.com/sourajit-01/BookSwap.git
-cd BookSwap
+flutter create bookswap
+cd bookswap
+```
+
+Then copy from this package into that folder, replacing what's there:
+`lib/` (whole folder), `pubspec.yaml`, `firestore.rules`, `storage.rules`.
+Delete the generated `test/widget_test.dart` (it references the default counter app).
+
+```bash
 flutter pub get
 ```
 
-### Firebase Configuration
+### 2. Create the Firebase project
 
-- Create a project in the [Firebase Console](https://console.firebase.google.com/).
-- Enable Email/Password authentication, Cloud Firestore, and Firebase Storage (a Blaze billing plan may be required for Storage).
-- Publish the included `firestore.rules` and `storage.rules` in their respective Firebase Rules tabs.
-- Sign in to Firebase and configure the application for your own project:
+1. Go to <https://console.firebase.google.com> → **Add project**.
+2. **Build → Authentication → Get started → Sign-in method → Email/Password → Enable.**
+3. **Build → Firestore Database → Create database** (production mode), then open the
+   **Rules** tab, paste the contents of `firestore.rules`, **Publish**.
+4. **Build → Storage → Get started**, then the **Rules** tab, paste the contents of
+   `storage.rules`, **Publish**.
+   (New projects may need the pay-as-you-go *Blaze* plan to enable Storage; the free
+   monthly quota is more than enough for development.)
+
+### 3. Connect the app to Firebase
 
 ```bash
-firebase login
 dart pub global activate flutterfire_cli
 flutterfire configure
 ```
 
-### Run the Application
+Pick your project and the platforms you want (Android / iOS). This **overwrites
+`lib/firebase_options.dart`** with your real keys and wires up the Android Gradle plugin.
 
-Connect an Android device or start an emulator, then run:
+### 4. Platform tweaks
+
+**Android** – Firebase needs `minSdk` 23 or higher. In `android/app/build.gradle`
+(or `build.gradle.kts`) set:
+
+```gradle
+minSdk = 23        // or: minSdkVersion 23  in older Groovy templates
+```
+
+**iOS** – add to `ios/Runner/Info.plist` (inside `<dict>`), needed by the image picker:
+
+```xml
+<key>NSPhotoLibraryUsageDescription</key>
+<string>BookSwap needs your photos so you can add a picture of your book.</string>
+<key>NSCameraUsageDescription</key>
+<string>BookSwap needs the camera so you can take a picture of your book.</string>
+```
+
+### 5. Run
 
 ```bash
 flutter run
 ```
+
+## Firestore data model
+
+| Collection  | Document id            | Fields |
+|-------------|------------------------|--------|
+| `users`     | Firebase Auth `uid`    | uid, name, email, createdAt |
+| `books`     | auto id (= `bookId`)   | bookId, sellerId, title, author, category, price, condition, type (`Sell`/`Exchange`), location, description, imageUrl, createdAt |
+| `favorites` | `<userId>_<bookId>`    | userId, bookId, createdAt |
+
+Photos are stored in Storage at `book_images/<userId>/<timestamp>.jpg`.
+
+## How "users cannot edit/delete others' books" is enforced
+
+1. **UI** – Edit/Delete only appear in *My Listings*, which only queries `sellerId == my uid`.
+2. **Service layer** – `BookService.updateBook/deleteBook` refuse if `sellerId != currentUser.uid`.
+3. **Firestore + Storage rules** – the server rejects writes from anyone but the seller,
+   even if someone bypasses the app. **Don't skip publishing the rules.**
+
+## Notes
+
+- Search and category filtering run on the client over the newest 200 listings, so no
+  Firestore composite indexes are required.
+- Photos are optional; make one mandatory by adding a check at the top of `_save()` in
+  `add_edit_book_screen.dart`.
+- If a seller deletes a book that others saved, that favorite disappears from their
+  Saved tab automatically.
+- Change the currency symbol in `lib/core/constants.dart` and the colour scheme by
+  editing `AppTheme.seed`.

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "757125492211",
+    "project_id": "book-swap-3bd95",
+    "storage_bucket": "book-swap-3bd95.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:757125492211:android:8fbe32f961e4549d3bb686",
+        "android_client_info": {
+          "package_name": "com.example.book_swap"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqDcsJLpuIsf7iWaNODzkuPAKdijL6AJM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
