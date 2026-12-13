@@ -1,0 +1,10 @@
+BookSwap — Tech stack
+
+• Flutter and Dart, Material 3, system light/dark appearance.
+• Firebase Auth for accounts; Cloud Firestore for listings, saved books,
+  conversations, messages, and exchange proposals; Storage for book photos.
+• Android framework BiometricPrompt (strong biometrics, Android 11+).
+  No biometric data is stored by the app.
+• Open Library Books API for ISBN metadata, called only when the user taps
+  Look up ISBN. Manual entry remains available.
+• Gradle wrapper for the Android host; flutter_test for automated checks.

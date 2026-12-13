@@ -1,0 +1,155 @@
+rules_version = '2';
+
+// Paste this into Firebase Console > Firestore Database > Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // ---- users: anyone signed in can read a profile, only the owner can write it
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == userId;
+      allow delete: if false;
+
+      // Private BookSwap AI history; the catalog endpoint does not read it.
+      match /assistant_threads/{threadId} {
+        function assistantOwner() {
+          return signedIn() && request.auth.uid == userId;
+        }
+        allow get, list, delete: if assistantOwner();
+        allow create, update: if assistantOwner()
+          && request.resource.data.keys().hasOnly(['messages','updatedAt'])
+          && request.resource.data.keys().hasAll(['messages','updatedAt'])
+          && request.resource.data.messages is list
+          && request.resource.data.messages.size() <= 20
+          && request.resource.data.updatedAt == request.time;
+      }
+    }
+
+    // Canonical shared catalog. Admin seed only, never a seller listing.
+    match /starter_books/{bookId} {
+      allow get, list: if signedIn();
+      allow write: if false;
+    }
+
+    // ---- books: only the seller can edit or delete their own listing
+    match /books/{bookId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+                    && !bookId.matches('^_starter_.*$')
+                    && request.resource.data.sellerId == request.auth.uid;
+      allow update: if signedIn()
+                    && resource.data.sellerId == request.auth.uid
+                    && request.resource.data.sellerId == request.auth.uid;
+      allow delete: if signedIn()
+                    && resource.data.sellerId == request.auth.uid;
+    }
+
+    // ---- favorites: private to the user who saved them.
+    // Document id is "<userId>_<bookId>".
+    match /favorites/{favoriteId} {
+      // `resource == null` lets the app check "is this saved?" for a doc that doesn't exist yet.
+      allow read: if signedIn()
+                  && (resource == null || resource.data.userId == request.auth.uid);
+      allow create: if signedIn()
+                    && request.resource.data.userId == request.auth.uid
+                    && favoriteId == request.auth.uid + '_' + request.resource.data.bookId;
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+    // Chat is additive; existing books and favorites keep their old schema.
+    match /market_conversations/{conversationId} {
+      function member(data) {
+        return signedIn()
+          && (data.buyerId == request.auth.uid || data.sellerId == request.auth.uid);
+      }
+
+      function listedBook(bookId) {
+        return get(/databases/$(database)/documents/books/$(bookId)).data;
+      }
+
+      function validNewChat() {
+        let data = request.resource.data;
+        // The buyer may probe their deterministic chat ID before creating it.
+        return signedIn()
+          && data.keys().hasOnly(['bookId', 'buyerId', 'sellerId', 'bookTitle', 'kind', 'createdAt', 'updatedAt'])
+          && data.bookId is string
+          && data.bookId.matches('^[A-Za-z0-9_-]{1,100}$')
+          && data.buyerId == request.auth.uid
+          && data.buyerId != data.sellerId
+          && conversationId == data.bookId + '_' + data.buyerId
+          && data.sellerId == listedBook(data.bookId).sellerId
+          && data.bookTitle == listedBook(data.bookId).title
+          && data.kind == listedBook(data.bookId).type
+          && data.createdAt == request.time && data.updatedAt == request.time;
+      }
+
+      // Missing docs return no data. The transaction needs a missing-doc check.
+      allow get: if signedIn() && (resource == null || member(resource.data));
+      allow list: if member(resource.data);
+      allow create: if validNewChat();
+      allow update: if member(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['updatedAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+
+      match /exchange/current {
+        function conversation() {
+          return get(/databases/$(database)/documents/market_conversations/$(conversationId)).data;
+        }
+        function validOffer() {
+          let data = request.resource.data;
+          let chat = conversation();
+          return member(chat)
+            && chat.kind == 'Exchange'
+            && request.auth.uid == chat.buyerId
+            && data.keys().hasOnly(['offeredBookId', 'offeredBookTitle', 'status', 'createdAt', 'updatedAt'])
+            && data.offeredBookId is string
+            && data.offeredBookId.matches('^[A-Za-z0-9_-]{1,100}$')
+            && listedBook(data.offeredBookId).sellerId == request.auth.uid
+            && listedBook(data.offeredBookId).type == 'Exchange'
+            && listedBook(data.offeredBookId).title == data.offeredBookTitle
+            && data.status == 'pending'
+            && data.createdAt == request.time && data.updatedAt == request.time;
+        }
+        function validTransition() {
+          let chat = conversation();
+          let status = resource.data.status;
+          let next = request.resource.data.status;
+          return member(chat)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+            && request.resource.data.updatedAt == request.time
+            && (
+              (status == 'pending' && request.auth.uid == chat.sellerId && (next == 'accepted' || next == 'rejected'))
+              || (status == 'pending' && request.auth.uid == chat.buyerId && next == 'cancelled')
+              || (status == 'accepted' && request.auth.uid == chat.buyerId && next == 'buyer_confirmed')
+              || (status == 'buyer_confirmed' && request.auth.uid == chat.sellerId && next == 'completed')
+            );
+        }
+        allow get: if member(conversation());
+        allow create: if validOffer();
+        allow update: if validTransition();
+        allow list, delete: if false;
+      }
+
+      match /messages/{messageId} {
+        function conversationMember() {
+          return member(get(/databases/$(database)/documents/market_conversations/$(conversationId)).data);
+        }
+        allow read: if conversationMember();
+        allow create: if conversationMember()
+          && request.resource.data.keys().hasOnly(['fromUid', 'body', 'sentAt'])
+          && request.resource.data.fromUid == request.auth.uid
+          && request.resource.data.body is string
+          && request.resource.data.body.size() > 0
+          && request.resource.data.body.size() <= 1000
+          && request.resource.data.sentAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+  }
+}

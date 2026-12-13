@@ -1,0 +1,7 @@
+{
+  "name": "bookswap-starter-tools",
+  "private": true,
+  "scripts": { "seed": "node seed-starter-books.cjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "firebase-admin": "^13.0.0" }
+}

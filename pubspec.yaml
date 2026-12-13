@@ -1,0 +1,81 @@
+name: bookswap
+description: BookSwap - a student platform to buy, sell and exchange used academic books.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+  firebase_storage: ^12.3.4
+
+  # Picking photos from camera / gallery
+  image_picker: ^1.1.2
+
+  # Loads + caches book photos from Storage URLs
+  cached_network_image: ^3.4.1
+
+  # Opens email app for "Contact seller"
+  url_launcher: ^6.3.0
+  http: ^1.6.0
+  shared_preferences: ^2.5.6
+
+  material_ui: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^4.0.0
+
+  # App launcher icon generator
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/logo.png
+    - assets/images/bookswap-mark-master.png
+    - assets/starter/
+    - assets/fonts/Manrope-OFL.txt
+    - assets/fonts/Inter-OFL.txt
+
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-600.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope-700.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope-800.ttf
+          weight: 800
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-400.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-500.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-600.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-700.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-800.ttf
+          weight: 800
+    - family: InterCurrency
+      fonts:
+        - asset: assets/fonts/Inter-Currency.ttf
+          weight: 400
+
+# App launcher icon configuration
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo.png"
+  min_sdk_android: 21

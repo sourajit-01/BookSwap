@@ -1,0 +1,15 @@
+BookSwap — Main workflow
+
+1. An existing or new Firebase user signs in and opens the Home tab.
+2. Users list a book as Sell, Exchange or Donate. ISBN lookup is optional,
+   and photos use the existing Firebase Storage setup.
+3. Home listens to the newest 200 listings using Firestore. The visible
+   window is filtered locally; it is not a full-database search.
+4. A buyer opens Message owner. The app checks or creates a listing-specific
+   conversation. The listing owner and that buyer alone can read/write it.
+5. In an Exchange listing, the buyer offers one of their own Swap books.
+   The seller accepts or declines. If accepted, the buyer Marks handed over
+   and the seller confirms completion. Listing availability is not changed
+   automatically.
+6. Profile → Biometric lock enables optional device unlock after Firebase
+   sign-in. If fingerprint is not available, sign in again with Firebase.

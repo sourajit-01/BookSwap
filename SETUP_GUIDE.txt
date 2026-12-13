@@ -1,0 +1,29 @@
+BookSwap — Android setup
+
+1. Install Flutter and Android Studio. This code was prepared with
+   Flutter 3.50.2. Run flutter doctor -v to check your setup.
+2. Open the BookSwap folder with pubspec.yaml in Android Studio.
+3. Start an emulator from Tools > Device Manager.
+4. Run: flutter pub get
+5. Run: flutter run
+
+Use an Android 11+ device with a strong biometric enrolled to check the lock.
+Firebase project: book-swap-3bd95. Existing Android app ID: com.example.book_swap.
+Keep the existing client settings. Read the README before applying rules.
+Two account tests should use a staging project or the Firebase emulator.
+A locally configured debug build can be made with: flutter build apk --debug
+Output: build/app/outputs/flutter-apk/app-debug.apk
+
+WHITE-FIRST BOOKSWAP UPDATE
+---------------------------
+Open this updated project folder in Android Studio and stop the previous run
+before rebuilding; hot reload alone will not refresh the installed launcher
+icon or native startup artwork. The default appearance is Light. Change it via
+Profile > Appearance; the app remembers your choice.
+
+The six reference sample covers are available after login without a Firestore
+seed. To make the server copy shared too, follow scripts/STARTER_CATALOG.md.
+Deploy only reviewed additive Firestore/Storage rules to your existing project
+when ready. Do not replace Firebase configuration or clear users/listings.
+
+Optional BookSwap AI: see BOOK_AI_SETUP.md. No Gemini key goes into Flutter.
