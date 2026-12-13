@@ -1,52 +1,145 @@
-<p align="center"><img src="assets/images/logo.png" width="96" alt="BookSwap logo"></p>
+<div align="center">
 
-# BookSwap 📚
+<img src="assets/images/bookswap-mark-master.png" alt="BookSwap logo" width="120">
 
-A Flutter marketplace for finding, selling, swapping, and donating used books. This update builds on the existing BookSwap app and keeps its Firebase project, Android app identity, listings, and favorites.
+# 📚 BookSwap
 
-## Redesigned marketplace
+### Give books a second life.
 
-The refreshed app uses a custom open-book exchange mark, an adaptive Android launcher icon, and emerald, parchment, and warm amber in light and dark mode. The signed-in navigation is **Home · Explore · Sell · Messages · Profile**. Saved books stay available from Home, Explore, and Profile.
+*Keep stories alive.*
 
-INR formatting uses Indian digit grouping without exchange-rate conversion. Existing numeric prices are still read unchanged. For listings sold for money, an optional original price can show a discount when the selling price is lower. Old records without an original price or handover preferences still work.
+[![Download APK](https://img.shields.io/badge/Download-APK-15803D?style=for-the-badge&logo=android&logoColor=white)](https://github.com/sourajit-01/BookSwap/releases/download/v1.0.0/BookSwap.apk)
+[![Version](https://img.shields.io/badge/Version-v1.0.0-2563EB?style=for-the-badge)](https://github.com/sourajit-01/BookSwap/releases)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
-The listing form supports one cover through the existing Firebase Storage path: take a photo or pick one, preview, replace, or remove it, then publish. During upload the app displays progress. The separate preview does not create a listing. See [redesign notes](UI_REDESIGN.md).
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
 
-## What’s included
+</div>
 
-| Area | Features |
+---
+
+## 📖 About
+
+**BookSwap** is a Flutter-powered campus book marketplace where students can buy, sell, exchange and donate used books. It makes discovering affordable textbooks easier while encouraging reuse and a stronger reading community.
+
+## ✨ Features
+
+| Feature | Description |
 | --- | --- |
-| Marketplace | Live Firestore listings, photos through Firebase Storage, saved books, and owner-managed listings |
-| Discovery | Buy, Swap, and Donate filters; title, author, city, category, and ISBN search; sort by newest or price |
-| ISBN | Optional ISBN-10/13 with checksum validation and Open Library lookup; title and author entries remain editable |
-| Conversations | Live, participant-only text chat for each listing, alongside the existing email option |
-| Exchange offers | Choose a swap listing, send an offer, accept/decline or cancel it, and confirm handover |
-| Account | Firebase email/password login, password recovery and email verification; optional Android 11+ strong biometric app lock |
-| Design | Custom open-book exchange mark, emerald and parchment UI, adaptive launcher icon, and system light/dark themes |
+| 📚 Marketplace | Browse live listings and a starter catalog |
+| 💸 Buy & sell | List books with cover photos and INR prices |
+| 🔄 Book exchange | Send, accept or decline swap offers and confirm handover |
+| 🎁 Donate | Give away books to other readers |
+| 🔍 Smart discovery | Search by title, author, city, category or ISBN; filter and sort listings |
+| 📖 ISBN lookup | Validate ISBN-10/13 and retrieve book details from Open Library |
+| 💬 Messaging | Participant-only text conversations for listings |
+| 🔖 Saved books | Bookmark favourite books and revisit them |
+| 👤 Profile | Manage your account, photos and listings |
+| 🤖 AI assistant | Optional server-backed book guidance with local catalog matching |
+| 🔐 Authentication | Email/password login, verification and password recovery |
+| 🛡️ Biometrics | Optional strong biometric app lock on supported Android 11+ devices |
+| 🌗 Appearance | Light and dark themes, custom logo and coordinated startup screens |
 
-## Start on Android
+## 📲 Download & install
 
-1. Open the extracted **BookSwap** folder in Android Studio (it contains `pubspec.yaml`).
-2. Start a phone from **Tools → Device Manager** or connect an Android device.
-3. In the Android Studio terminal:
+<div align="center">
 
-   ```powershell
-   flutter pub get
-   flutter run
-   ```
+[![Download BookSwap APK](https://img.shields.io/badge/Download_BookSwap-APK-146B50?style=for-the-badge&logo=android&logoColor=white)](https://github.com/sourajit-01/BookSwap/releases/download/v1.0.0/BookSwap.apk)
 
-The existing registered app ID is **`com.example.book_swap`**, linked to Firebase project **`book-swap-3bd95`**. Do not change the package name while using that registration. The supported build path in this handoff is Android; other platform scaffolds are retained from the original repo.
+[View all releases](https://github.com/sourajit-01/BookSwap/releases)
 
-## Firebase changes
+</div>
 
-Existing client configuration is unchanged. **The new chat and exchange features need the updated Firestore rules**; this package does not publish them to your live project. Test the rules on an emulator or a staging project, review existing production rules, then publish only the reviewed Firestore rules. The new inbox uses ordinary single-field Firestore queries; no new composite index is needed. Do not deploy an empty index file over an existing index setup. Never use test/open security rules to make the app work.
+1. Download `BookSwap.apk` from the release once published.
+2. Open the APK on your Android device and allow installation from that source if prompted.
+3. Install BookSwap and sign in or create an account.
 
-For an end-to-end check, use two accounts and a public test listing. Check the buyer can start a conversation, the seller can reply, a third account cannot view it, and only the correct participant can advance an exchange. Storage must already be available for photo uploads. Core text chat does not depend on Storage.
+The marketplace depends on its configured Firebase services. The optional AI assistant requires additional server configuration.
 
-## Scope
+## 🛠️ Tech stack
 
-There is no in-app payment collection. Free donation is a listing type, not an institutional campaign or receipt system. A single proposal per buyer and listing is supported; counteroffers and multi-party exchanges are not included. Camera ISBN scanning, FCM, Google Sign-In, reviews/community, maps, and a reading tracker are not included in this update. Biometric hardware and live Firebase access must be verified on a configured Android device.
+| Technology | Purpose |
+| --- | --- |
+| Flutter & Dart | Mobile application and UI |
+| Material UI | Theming and interface components |
+| Java | Native Android integration, biometrics and splash coordination |
+| Firebase Authentication | Account authentication |
+| Cloud Firestore | Listings, messages, offers and saved data |
+| Firebase Storage | Book and profile images |
+| Supabase Edge Functions | Optional AI assistant endpoint |
+| Open Library | ISBN metadata lookup |
 
-See [tech stack](TECH_STACK.txt), [workflow](WORKFLOW.txt), and [setup](SETUP_GUIDE.txt). The original MIT license is unchanged.
+## 🚀 Run locally
 
-See [BookSwap AI setup](SUPABASE_AI.md) for the optional server-backed assistant.
+```bash
+git clone https://github.com/sourajit-01/BookSwap.git
+cd BookSwap
+flutter pub get
+```
+
+Configure your own Firebase project for the Android app before building, including the local `android/app/google-services.json` and matching FlutterFire options. Keep private credentials out of Git.
+
+```bash
+flutter run
+```
+
+For an optional configured AI assistant:
+
+```bash
+flutter run --dart-define=BOOK_AI_SUPABASE_ORIGIN=https://<project-ref>.supabase.co
+```
+
+Use the same define when building a release that needs the assistant. A plain release build without the setting leaves the assistant unconfigured.
+
+### Build an Android APK
+
+```bash
+flutter build apk --release
+```
+
+Output: `build/app/outputs/flutter-apk/app-release.apk`.
+
+## 🔧 Backend setup & notes
+
+- Review the Firestore and Storage rules before deploying to your own project. Test participant access, listing ownership and exchange permissions with separate accounts.
+- Never use open security rules or place AI service keys in client code.
+- See [AI setup](SUPABASE_AI.md), [setup guide](SETUP_GUIDE.txt), [UI redesign](UI_REDESIGN.md) and [verification notes](VERIFICATION.md).
+- Android is the supported build target. Other platform scaffolds are retained.
+- BookSwap does not collect in-app payments; the donation and exchange features are marketplace listing and handover flows.
+
+## 📦 Release
+
+| Item | Details |
+| --- | --- |
+| Version | v1.0.0 |
+| Platform | Android |
+| Package | APK |
+| Release | Initial Android release |
+
+## 🌱 Our vision
+
+Make books accessible, reduce unnecessary waste and keep knowledge moving from one reader to the next.
+
+## 👨‍💻 Developer
+
+**Sourajit Mukherjee**
+
+[![GitHub](https://img.shields.io/badge/GitHub-sourajit--01-181717?style=for-the-badge&logo=github)](https://github.com/sourajit-01)
+
+## 📄 License
+
+Distributed under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+**📚 Keep stories alive.**
+
+⭐ Star the repository if you find BookSwap useful!
+
+</div>
